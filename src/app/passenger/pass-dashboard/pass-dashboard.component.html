@@ -1,0 +1,27 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 mt-3">
+            <app-pass-count [totalCount]="passengerData.length" [checkInCount]="checkInCount.length"></app-pass-count>
+        </div>
+    </div>
+    <!-- <div class="col-md-6">
+        <ul>
+            <li *ngFor="let pass of passengerData">
+                {{passengerData}}
+            </li>
+        </ul>
+    </div> -->
+
+    <ul class="list-group mt-4 mb-4">
+    <h3 class="bg-warning p-1 mt-2 text-center mb-0" style="font-size: large; font-weight: bold;">Passenger Names</h3>
+
+        <li class="list-group-item" *ngFor="let pass of passengerData">{{pass.fullname}}</li>
+    </ul>
+    <h3 class="bg-info p-1 mt-2 text-center mb-0" style="font-size: large; font-weight: bold;">Passenger List</h3>
+
+    <div class="row">
+        <div class="col-md-12" *ngFor="let pass of passengerData">
+            <app-pass-card [passengerObj]="pass"></app-pass-card>
+        </div>
+    </div>
+</div>

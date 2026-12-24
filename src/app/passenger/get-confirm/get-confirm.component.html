@@ -1,0 +1,6 @@
+<p>{{msgForDialogBox || 'Are you sure you want to remove? '}}</p>
+
+<div class="d-flex justify-content-between align-items-center">
+    <button mat-raised-button color="primary" type="button" (click)="onClose(true)">Yes</button>
+    <button mat-raised-button color="warn" type="button" (click)="onClose(false)">No</button>
+</div>
