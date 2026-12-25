@@ -1,12 +1,24 @@
 
 <mat-card class="" style="border: 3px solid rgb(14, 131, 185);">
     <mat-card-title>
-         <input type="text" class="form-control" [value]="passengerObj.fullname" #fullname  [disabled] ="!isInEditMode">
+        <div class="form-group"  [ngClass]="{
+        'cssforDot' : passengerObj.checkInDate,
+        'danger' : !passengerObj.checkInDate
+       }" *ngIf="!isInEditMode">
+
+</div>
+            <div>
+
+            <input type="text" class="form-control ml-2 " 
+            [value]="passengerObj.fullname" #fullname  [disabled] ="!isInEditMode">
+            </div>
         <!-- <h3>{{passengerObj.fullname}}</h3> -->
     </mat-card-title>
    
     <mat-card-content>
-       <p>checkinDate : {{(passengerObj.checkInDate) ? (passengerObj.checkInDate| date) : 'Not checked In yet'}}</p>
+       <p
+       
+       >checkinDate : {{(passengerObj.checkInDate) ? (passengerObj.checkInDate| date) : 'Not checked In yet'}}</p>
 
        <p>children : {{(passengerObj.children) ?( passengerObj.children.length) : 0}}</p>
 

@@ -2,3 +2,33 @@
     background-color: transparent;
     border-color: transparent;
 }
+
+.form-group {
+    position: relative;
+
+    &.cssforDot::before {
+        content: '';
+        height: 12px;
+        width: 12px;
+        border-radius: 50%;
+        background-color: green;
+        position: absolute;
+        top : 14px;
+       
+    }
+}
+
+.form-group {
+    position: relative;
+
+    &.danger::before {
+        content: '';
+        height: 12px;
+        width: 12px;
+        border-radius: 50%;
+        background-color: red;
+        position: absolute;
+        top : 14px;
+       
+    }
+}

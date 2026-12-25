@@ -20,6 +20,7 @@ export class SnackbarService {
     this._snackbar.open(msg, 'close',{
       verticalPosition : 'bottom',
       horizontalPosition : 'center',
+      duration : 3000,
       panelClass : ['error-snackbar']
     })
   }
