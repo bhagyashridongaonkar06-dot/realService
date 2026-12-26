@@ -19,6 +19,7 @@ export class PassDashboardComponent implements OnInit {
   ngOnInit(): void {
     this.getPassengersArr()
     this.getcheckinCount()
+    this.onCount(false)
   }
   getPassengersArr(){
     this.passengerData= this._apiService.getPassengerArr()
@@ -28,6 +29,10 @@ export class PassDashboardComponent implements OnInit {
 
   getcheckinCount(){
      this.checkInCount =this.passengerData.filter(p => p.checkedIn)
+  }
+
+  onCount(eve : boolean){
+    this.getcheckinCount()
   }
 
 }

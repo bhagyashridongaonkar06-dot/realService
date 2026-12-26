@@ -21,7 +21,7 @@
 
     <div class="row">
         <div class="col-md-12" *ngFor="let pass of passengerData">
-            <app-pass-card [passengerObj]="pass"></app-pass-card>
+            <app-pass-card (removeId)="onCount($event)" [passengerObj]="pass"></app-pass-card>
         </div>
     </div>
 </div>

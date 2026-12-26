@@ -1,30 +1,28 @@
-
 <mat-card class="" style="border: 3px solid rgb(14, 131, 185);">
     <mat-card-title>
-        <div class="form-group"  [ngClass]="{
+        <div class="form-group" [ngClass]="{
         'cssforDot' : passengerObj.checkInDate,
         'danger' : !passengerObj.checkInDate
        }" *ngIf="!isInEditMode">
 
-</div>
-            <div>
+        </div>
+        <div>
 
-            <input type="text" class="form-control ml-2 " 
-            [value]="passengerObj.fullname" #fullname  [disabled] ="!isInEditMode">
-            </div>
+            <input type="text" class="form-control ml-2 " [value]="passengerObj.fullname" #fullname
+                [disabled]="!isInEditMode">
+        </div>
         <!-- <h3>{{passengerObj.fullname}}</h3> -->
     </mat-card-title>
-   
+    
     <mat-card-content>
-       <p
-       
-       >checkinDate : {{(passengerObj.checkInDate) ? (passengerObj.checkInDate| date) : 'Not checked In yet'}}</p>
+        <p>checkinDate : {{(passengerObj.checkInDate) ? (passengerObj.checkInDate| date) : 'Not checked In yet'}}</p>
 
-       <p>children : {{(passengerObj.children) ?( passengerObj.children.length) : 0}}</p>
+        <p>children : {{(passengerObj.children) ?( passengerObj.children.length) : 0}}</p>
 
     </mat-card-content>
     <mat-card-actions>
-        <button mat-raised-button color="primary" *ngIf="!isInEditMode" (click)="isInEditMode=true" type="button">Edit</button>
+        <button mat-raised-button color="primary" *ngIf="!isInEditMode" (click)="isInEditMode=true"
+            type="button">Edit</button>
         <button mat-raised-button color="primary" *ngIf="isInEditMode" (click)="onUpdate()" type="button">Done</button>
         <button mat-raised-button color="warn" type="button" (click)="onRemove(passengerObj.id)">Remove</button>
     </mat-card-actions>

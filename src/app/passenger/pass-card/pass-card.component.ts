@@ -14,7 +14,7 @@ export class PassCardComponent implements OnInit {
 
   @Input() passengerObj !: Ipassenger
   @ViewChild('fullname') fullname !: ElementRef
-  @Output() removeId: EventEmitter<number> = new EventEmitter<number>()
+  @Output() removeId: EventEmitter<boolean> = new EventEmitter<boolean>()
   isInEditMode: boolean = false
   constructor(private _service: PassengerService,
     private _matDialog: MatDialog,
@@ -44,7 +44,7 @@ export class PassCardComponent implements OnInit {
       if (res) {
         this._snackbar.errorMsg('remove functioality is pending')
         this._service.onRemovePassenger(id)
-        this.removeId.emit(id)
+        this.removeId.emit(true)
 
       } else {
         this._snackbar.errorMsg(`unable to remove passsenger with id ${id}`)
